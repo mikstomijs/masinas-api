@@ -2,7 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
+use App\Models\Car;
+use App\Models\CarImage;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -15,11 +16,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        Car::factory()->count(20)->create()->each(function (Car $car) {
+            CarImage::factory()->for($car)->create(['is_main' => true]);
+            CarImage::factory()->for($car)->count(fake()->numberBetween(1, 4))->create();
+        });
     }
 }

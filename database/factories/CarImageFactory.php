@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Car;
 use App\Models\CarImage;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -18,7 +19,9 @@ class CarImageFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'car_id' => Car::factory(),
+            'image_path' => 'cars/' . fake()->uuid() . '.jpg',
+            'is_main' => false,
         ];
     }
 }

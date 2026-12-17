@@ -6,22 +6,22 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Models\Car;
 use App\Models\CarImage;
-class PropertyImageController extends Controller
+class CarImageController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index(string $property_id)
+    public function index(string $car_id)
     {
 
-        $images = Car::where('property_id', $property_id)->get();
+        $images = CarImage::where('car_id', $car_id)->get();
 
         return response()->json($images, 200);
     }
 
     public function main()
     {
-        $images = PropertyImage::where('is_main', true)->get();
+        $images = CarImage::where('is_main', true)->get();
 
         return response()->json($images, 200);
     }
@@ -37,22 +37,19 @@ class PropertyImageController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Request $request, PropertyImage $propertyImage)
+    public function destroy(Request $request, CarImage $carImage)
     {
-        abort_unless(
-            $propertyImage->property()->where('user_id', $request->user()->getKey())->exists(),
-            403
-        );
 
-        $nextMainImage = $propertyImage->is_main
-            ? $propertyImage->property->images()
-                ->where('id', '!=', $propertyImage->id)
+
+        $nextMainImage = $carImage->is_main
+            ? $carImage->property->images()
+                ->where('id', '!=', $carImage->id)
                 ->orderBy('id')
                 ->first()
             : null;
 
-        Storage::disk('public')->delete($propertyImage->image_path);
-        $propertyImage->delete();
+        Storage::disk('public')->delete($carImage->image_path);
+        $carImage->delete();
 
         if ($nextMainImage) {
             $nextMainImage->update(['is_main' => true]);
