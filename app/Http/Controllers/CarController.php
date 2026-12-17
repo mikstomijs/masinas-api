@@ -42,6 +42,7 @@ public function store(Request $request)
         'title'       => $validated['title'],
         'description' => $validated['description'],
         'brand'       => $validated['brand'],
+        'model'       => $validated['model'],
         'price'       => $validated['price'],
         'year'        => $validated['year'],
         'mileage'     => $validated['mileage'],
@@ -58,8 +59,7 @@ if ($request->hasFile('images')) {
 
         $path = $image->storeAs($folderPath, $filename, 'public');
 
-        CarImage::create([
-            'property_id' => $car->id,
+        $car->images()->create([
             'image_path'  => $path,
             'is_main'     => $isFirst,
         ]);
@@ -79,9 +79,9 @@ if ($request->hasFile('images')) {
     /**
      * Display the specified resource.
      */
-    public function show(Car $property)
+    public function show(Car $car)
     {
-        return $property;
+        return $car;
     }
 
     /**
@@ -94,7 +94,7 @@ if ($request->hasFile('images')) {
         $validated = $request->validate([
             'title'       => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
-            'brand'       => ['required', 'string', 'max:500'],
+            'brand'       => ['required', 'string', 'max:255'],
             'price'       => ['required', 'numeric', 'min:0'],
             'year'        => ['required', 'numeric'],
             'mileage'     => ['required', 'numeric'],

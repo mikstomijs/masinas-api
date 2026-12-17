@@ -6,6 +6,9 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
 class CarImagesTable
@@ -14,7 +17,26 @@ class CarImagesTable
     {
         return $table
             ->columns([
-                //
+                TextColumn::make('id')
+                    ->sortable(),
+                TextColumn::make('car.title')
+                    ->label('Car')
+                    ->searchable()
+                    ->sortable(),
+                ImageColumn::make('image_url')
+                    ->label('Image')
+                    ->height(60),
+                TextColumn::make('image_path')
+                    ->label('Path')
+                    ->limit(40)
+                    ->searchable(),
+                IconColumn::make('is_main')
+                    ->label('Main')
+                    ->boolean(),
+                TextColumn::make('created_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //
